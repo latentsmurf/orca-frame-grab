@@ -1,0 +1,90 @@
+<!doctype html>
+<!-- Isolated Orca sidebar. Local media arrives only as bounded JPEG previews. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Frame Grab</title>
+  <link rel="stylesheet" href="panel.css">
+  <script type="module" src="panel.js"></script>
+</head>
+<body>
+  <header><h1>Frame Grab</h1><select id="mode" aria-label="Copy to clipboard" disabled>
+    <option value="image">Copy image</option><option value="path">Copy path</option>
+  </select></header>
+  <div id="status" role="status" aria-live="polite">Connecting to the desktop…</div>
+  <input id="manualPath" hidden readonly aria-label="Saved file path for manual copy">
+  <div id="keyWarning" role="alert" hidden>
+    <p id="hotkeyError"></p>
+    <button id="editKeys">Change shortcuts</button>
+  </div>
+  <fieldset id="main" disabled>
+    <section>
+      <div class="pair">
+        <button id="region" class="primary" title="Drag a rectangle">
+          <svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5M8 12h8m-4-4v8"/></svg>Grab region</button>
+        <button id="monitor" title="Capture the selected display">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>Grab monitor</button>
+      </div>
+      <select id="display" aria-label="Monitor to capture"></select>
+      <label class="delay"><input type="checkbox" id="delay">Wait 3 seconds to switch apps</label>
+    </section>
+    <section id="hotkeyControls" aria-label="Windows shortcuts" hidden>
+      <header><h2>Windows-wide</h2><button id="globalToggle">Turn on</button></header>
+      <div class="keySelect">
+        <label for="globalKey">Region</label><select id="globalKey"></select>
+        <label for="globalMonitor">Monitor</label><select id="globalMonitor"></select>
+      </div>
+      <small id="hotkeyBadge" role="status">Checking shortcuts…</small>
+      <p id="activeKeys"></p>
+      <button id="retryKeys" hidden>Check again</button>
+    </section>
+    <section aria-label="Recent grabs">
+      <header><h2>Recent grabs</h2><button id="refresh" title="Refresh recent grabs" aria-label="Refresh recent grabs">↻</button></header>
+      <div id="recent"></div>
+      <p>Click a picture to copy it. Delete permanently removes the PNG.</p>
+    </section>
+    <details id="video">
+      <summary>Video frame</summary>
+      <p id="warning"></p>
+      <div id="picker">
+        <div class="row"><select id="files" aria-label="Recent videos"></select>
+          <button id="scan" title="Refresh videos" aria-label="Refresh videos">↻</button></div>
+        <p id="location"></p>
+        <div class="view" id="viewer" hidden>
+          <img alt="Video frame preview" id="preview" hidden>
+          <span id="progress"></span>
+        </div>
+        <input type="range" id="scrub" aria-label="Video position" min="0" max="1" step="0.001" value="0" disabled>
+        <div class="row">
+          <input id="time" aria-label="Seconds or HH:MM:SS.sss" placeholder="0:00.000" value="0" autocomplete="off">
+          <span id="duration"></span>
+        </div>
+        <button class="primary" id="extract" disabled>Grab full-size frame</button>
+      </div>
+    </details>
+    <details id="shortcuts">
+      <summary>Orca shortcuts</summary>
+      <div class="keys">
+        <header>Region <kbd id="regionKeys"></kbd></header>
+        <header><span id="monitorTarget">Capture monitor</span> <kbd id="monitorKeys"></kbd></header>
+        <p id="keySource"></p>
+        <p>To change these, open <b>Settings → Shortcuts → Plugins</b>. Search for <b>Frame Grab</b>, click a shortcut and press the new keys. Esc cancels.</p>
+        <p>Orca resolves app conflicts. Windows can only check registered shortcuts.</p>
+        <button id="readKeys">Refresh saved keys</button>
+      </div>
+    </details>
+    <details id="folders">
+      <summary>Save folder &amp; video folders</summary>
+      <form id="settings">
+        <label for="output">Save PNGs in</label>
+        <input id="output" autocomplete="off">
+        <p id="defaultPath"></p>
+        <label for="roots">Video folders · one per line</label>
+        <textarea id="roots" rows="3" spellcheck="false"></textarea>
+        <button>Save folders</button>
+      </form>
+    </details>
+  </fieldset>
+</body>
+</html>

@@ -1,0 +1,54 @@
+{
+  "manifestVersion": 2,
+  "id": "frame-grab",
+  "name": "Frame Grab",
+  "version": "0.4.0",
+  "description": "Windows 11 only. Capture a region, a monitor or a full-size video frame, save a PNG and paste the image or its path into chat.",
+  "author": { "name": "latentsmurf", "url": "https://github.com/latentsmurf" },
+  "repository": "https://github.com/latentsmurf/orca-frame-grab",
+  "homepage": "https://github.com/latentsmurf/orca-frame-grab#readme",
+  "license": "MIT",
+  "icon": "assets/icon.png",
+  "cover": {
+    "path": "assets/cover.png",
+    "alt": "Frame Grab for Windows 11. A selection box surrounds a sunset over a lake."
+  },
+  "screenshots": [
+    {
+      "path": "assets/capture.png",
+      "alt": "Frame Grab sidebar with region and monitor buttons, Windows-wide shortcuts off and two sample images in Recent grabs.",
+      "caption": "Grab a region or one display. Click a recent picture to copy it again."
+    },
+    {
+      "path": "assets/shortcuts.png",
+      "alt": "Windows-wide controls with both keys active beside an example warning that another program uses Alt+Shift+G.",
+      "caption": "Choose shortcuts for other apps and see which keys Windows can register."
+    }
+  ],
+  "engines": { "orca": ">=1.4.313" },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.mjs",
+  "contributes": {
+    "panels": [
+      {
+        "id": "frame-grab", "title": "Frame Grab", "entry": "src/panel.html", "ui": "html",
+        "whenHidden": "keep",
+        "icon": { "path": "M3 8V4H8M16 4H21V8M3 16V20H8M16 20H21V16M7 8H10L11 6.5H14L15 8H17Q18 8 18 9V16H6V9Q6 8 7 8ZM14.5 12A2.5 2.5 0 1 1 9.5 12A2.5 2.5 0 1 1 14.5 12Z" }
+      }
+    ],
+    "commands": [
+      { "id": "grab-region", "title": "Frame Grab: Select region" },
+      { "id": "grab-monitor", "title": "Frame Grab: Capture monitor" },
+      { "id": "grab-status", "title": "Frame Grab: Open capture panel and settings" }
+    ],
+    "keybindings": [
+      { "command": "grab-region", "key": "Alt+Shift+G" },
+      { "command": "grab-monitor", "key": "Alt+Shift+M" }
+    ],
+    "statusBarItems": [
+      { "id": "grab", "text": "Frame Grab", "icon": "layers", "tooltip": "Open Frame Grab in the right sidebar", "command": "grab-status" }
+    ]
+  },
+  "capabilities": [{ "kind": "storage:own" }]
+}
